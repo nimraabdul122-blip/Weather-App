@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Weather App</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: linear-gradient(to right, #36d1dc, #5b86e5);
+      text-align: center;
+      color: white;
+      margin-top: 80px;
+    }
+
+    .box {
+      background: rgba(0,0,0,0.3);
+      padding: 25px;
+      border-radius: 12px;
+      display: inline-block;
+      width: 300px;
+    }
+
+    input {
+      padding: 10px;
+      width: 70%;
+      border-radius: 5px;
+      border: none;
+    }
+
+    button {
+      padding: 10px;
+      border: none;
+      background: orange;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: darkorange;
+    }
+
+    #result {
+      margin-top: 20px;
+      font-size: 18px;
+    }
+
+    img {
+      width: 80px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="box">
+    <h2>🌤 Weather App</h2>
+
+    <input type="text" id="city" placeholder="Enter city">
+    <button onclick="getWeather()">Search</button>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+    async function getWeather() {
+      const city = document.getElementById("city").value;
+
+      const apiKey = "4861a13dc7d8413c842112242262703";
+
+      const url = `http://api.weatherapi.com/v1/current.json?key=${apiKey}&q=${city}&aqi=yes`;
+
+      try {
+        const response = await fetch(url);
+        const data = await response.json();
+
+        if (data.error) {
+          document.getElementById("result").innerHTML = "❌ City not found";
+          return;
+        }
+
+        document.getElementById("result").innerHTML = `
+          <h3>${data.location.name}, ${data.location.country}</h3>
+          <img src="${data.current.condition.icon}" />
+          <p>🌡 Temp: ${data.current.temp_c}°C</p>
+          <p>☁ Condition: ${data.current.condition.text}</p>
+          <p>💧 Humidity: ${data.current.humidity}%</p>
+          <p>🌬 Wind: ${data.current.wind_kph} km/h</p>
+        `;
+      } catch (error) {
+        document.getElementById("result").innerHTML = "⚠ Error fetching data";
+      }
+    }
+  </script>
+
+</body>
+</html>
